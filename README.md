@@ -3,7 +3,7 @@ Administrar una liga de pádel todos contra todos sin parejas, con rol semanal y
 
 ## Reglas de la liga
 
-4 jugadores en una cancha, todos contra todos, 20 minutos por partido cambiando de pareja. Los que ganen en esos 20 minutos suman 1 punto, los que pierden 0 y los que faltan -1 punto. Para la clasificación, además de los puntos, se consideran los marcadores.
+4 jugadores en una cancha, todos contra todos, 20 minutos por partido cambiando de pareja. Los que ganen en esos 20 minutos suman 1 punto, los que pierden 0 y los que faltan 0 puntos. Para la clasificación, además de los puntos, se consideran los marcadores.
 
 Al inicio se accede como administrador y se configuran el tipo de letra, los colores de pantalla y el logo.
 
@@ -15,6 +15,6 @@ Al inicio se accede como administrador y se configuran el tipo de letra, los col
 4. Definir en esa jornada si suben y bajan 2, o si sube y baja 1.
 5. Programar la fecha, la hora y la cancha en la que se jugará.
 6. Seleccionar la imagen "Rol de juegos" para que genere el rol semanal.
-7. Poner los resultados de la jornada. Si faltó un jugador, ir a "Tabla de jugadores", seleccionar "Ausente" y quién lo sustituyó, cambiar a "Jornada" y terminar de poner los resultados (el que faltó tiene -1 y 0 en marcadores y baja automáticamente de grupo).
+7. Poner los resultados de la jornada. Si faltó un jugador, ir a "Tabla de jugadores", seleccionar "Ausente" y quién lo sustituyó, cambiar a "Jornada" y terminar de poner los resultados (el que faltó tiene 0 y 0 en marcadores y baja automáticamente de grupo).
 8. Al terminar la jornada, ir a la imagen "Tabla general" y publicarla.
 9. Seleccionar "Generar Jornada 2" y seguir desde el paso número 4 en adelante, para todas las jornadas siguientes.

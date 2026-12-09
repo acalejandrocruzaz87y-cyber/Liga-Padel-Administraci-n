@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:wght@400;700;800&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+<title>Liga de Pádel</title>
+<style>
+:root{--lime:#c6f432;--red:#b0173d;--bg:#0b0d0a;--card:#161a14;--line:#283024;--txt:#f1f3ee;--mut:#97a08c;--warn:#ffb545}
+/* Paletas (se eligen en el selector de abajo) */
+body[data-theme="azul"]{--lime:#f5c542;--red:#2563eb;--bg:#0b1224;--card:#131d35;--line:#24345a;--txt:#eef3ff;--mut:#9fb0d0;--warn:#ffb545}
+body[data-theme="naranja"]{--lime:#ff8a1f;--red:#8a2a00;--bg:#0c0c0c;--card:#181818;--line:#2e2e2e;--txt:#f5f5f5;--mut:#a3a3a3;--warn:#ffd166}
+body[data-theme="grafito"]{--lime:#8bc34a;--red:#c62828;--bg:#121314;--card:#1d1f21;--line:#33363a;--txt:#f2f2f2;--mut:#9ea3aa;--warn:#ffb74d}
+body[data-theme="verde"]{--lime:#3ddc84;--red:#1b5e20;--bg:#07140c;--card:#0e2216;--line:#1f3d2a;--txt:#eefaf1;--mut:#9cc4a8;--warn:#ffc857}
+body[data-theme="morado"]{--lime:#e0b3ff;--red:#6a1b9a;--bg:#110818;--card:#1b1026;--line:#33204a;--txt:#f6effc;--mut:#b9a6cf;--warn:#ffd166}
+body[data-theme="rojo"]{--lime:#ffb300;--red:#d50000;--bg:#140404;--card:#22090a;--line:#3d1516;--txt:#fff3f2;--mut:#c9a3a3;--warn:#ffd166}
+body[data-theme="turquesa"]{--lime:#2ee6d6;--red:#0e7490;--bg:#04161a;--card:#082329;--line:#143a41;--txt:#e9fbfb;--mut:#8fbfc4;--warn:#ffc857}
+/* Tipos de letra (se eligen en el selector de abajo) */
+body[data-font="oswald"]{font-family:'Oswald',system-ui,sans-serif}
+body[data-font="bebas"]{font-family:'Bebas Neue',system-ui,sans-serif;letter-spacing:.04em}
+body[data-font="montserrat"]{font-family:'Montserrat',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);font-size:15px}
+header{position:relative;overflow:hidden;text-align:center;padding:22px 12px 18px;border-bottom:2px solid var(--red);background:var(--bg)}
+.flag-mx{position:absolute;top:10px;right:12px;font-size:24px;line-height:1}
+.brand{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.logo-txt{background:var(--red);color:#fff;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:1.6rem;letter-spacing:.06em;padding:6px 20px;border-radius:8px;box-shadow:0 0 0 2px #000 inset,0 0 0 1px var(--red)}
+.logo-txt em{font-style:normal;color:#fff;opacity:.85}
+.logo{height:56px;width:auto;object-fit:contain}
+header h1{margin:0;font-size:1.5rem;letter-spacing:.12em;text-transform:uppercase}
+header h1 span{color:var(--lime)}
+header p{margin:4px 0 0;color:var(--mut);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:12px}
+button,select,input{font:inherit}
+.btn{background:var(--card);color:var(--txt);border:1px solid var(--line);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--lime)}
+.btn.on,.btn.primary{background:var(--lime);color:#0b0d0a;border-color:var(--lime);font-weight:700}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:0 12px 12px}
+select,input[type=number],input[type=text]{background:#0d110c;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+input[type=number]{width:52px;text-align:center}
+main{max-width:1100px;margin:0 auto;padding:0 12px 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h3{margin:0 0 8px;display:inline-block;background:var(--lime);color:#0b0d0a;padding:4px 14px;border-radius:4px;font-style:italic;font-weight:800;text-transform:uppercase}
+.match{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.match .pn{font-size:.85rem;line-height:1.25}
+.match .pn.r{text-align:right}
+.match .pn.win{color:var(--lime);font-weight:700}
+.match select{grid-column:1/-1}
+.sc{display:flex;gap:4px;align-items:center}
+.sc b{color:var(--mut)}
+.sc input{width:46px}
+table{border-collapse:collapse;width:100%}
+.st{font-size:.8rem;margin-top:10px}
+.st th,.st td{padding:4px 3px;border-bottom:1px solid var(--line);text-align:center}
+.st th{color:var(--mut);font-weight:600}
+.st td.l{text-align:left}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.gen th,.gen td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+.gen thead th{background:var(--lime);color:#0b0d0a;cursor:pointer;user-select:none;white-space:nowrap}
+.gen td.l{text-align:left}
+.gen input[type=text]{width:100%;min-width:160px}
+.up{color:var(--lime)}
+.down{color:#ff7a7a}
+.stay{color:var(--mut)}
+.warn{color:var(--warn);font-size:.8rem;margin:8px 0 0}
+.hint{color:var(--mut);font-size:.85rem;text-align:center;max-width:820px;margin:6px auto 14px}
+.empty{max-width:560px;margin:20px auto;text-align:center}
+.lbl{color:var(--mut);font-size:.85rem}
+body.guest .adm,body.guest .match input,body.guest .match select,body.guest .gen input,body.guest .gen select{pointer-events:none;opacity:.5}
+footer{border-top:1px solid var(--line);padding-top:14px}
+.firma{position:fixed;right:8px;bottom:6px;font:400 13px Anton,Impact,sans-serif;letter-spacing:.12em;color:var(--mut);opacity:.6;pointer-events:none;z-index:5}
+.firma b{color:var(--red);font-weight:400}
+</style>
+</head>
+<body>
+<header>
+  <span class="flag-mx" title="México">🇲🇽</span>
+  <div class="brand">
+    <span class="logo-txt" id="logoTxt">PÁDEL <em>LIGA</em></span>
+    <img id="logoImg" class="logo" alt="" style="display:none">
+    <h1>Liga <span>Pádel</span></h1>
+  </div>
+  <p>Parejas · Grupos · Jornadas</p>
+</header>
+
+<nav>
+  <button class="btn" data-tab="jornada">Jornadas</button>
+  <button class="btn" data-tab="general">Tabla general</button>
+  <button class="btn" data-tab="jugadores">Jugadores</button>
+  <button class="btn" data-tab="reglas">Reglas</button>
+</nav>
+
+<main><div id="msg" class="hint"></div><div id="backup" class="hint" style="display:none;border:1px solid var(--lime);border-radius:8px;padding:10px 12px;color:var(--txt);max-width:820px;margin:0 auto 12px;text-align:left"></div><div id="app"></div></main>
+
+<footer class="bar">
+  <button class="btn" id="btnImgJor">Imagen de jornada</button>
+  <button class="btn" id="btnImgGen">Imagen tabla general</button>
+  <button class="btn" id="btnImgRol">Imagen rol de juegos</button>
+  <label class="btn adm" for="fileLogo">Subir logo</label>
+  <input type="file" id="fileLogo" accept="image/*" style="display:none">
+  <select id="fmtImg"><option value="png">PNG (alta calidad)</option><option value="jpg">JPG</option></select>
+  <button class="btn" id="btnExp">Exportar respaldo</button>
+  <button class="btn adm" id="btnImp">Importar respaldo</button>
+  <button class="btn adm" id="btnReset">Nueva liga (borrar todo)</button>
+  <input type="file" id="fileImp" accept="application/json" hidden>
+  <label class="lbl">Paleta:
+    <select id="themeSel">
+      <option value="central">Central (lima y rojo)</option>
+      <option value="azul">Azul noche (dorado)</option>
+      <option value="naranja">Naranja</option>
+      <option value="grafito">Grafito (verde)</option>
+      <option value="verde">Verde bosque</option>
+      <option value="morado">Morado</option>
+      <option value="rojo">Rojo intenso</option>
+      <option value="turquesa">Turquesa</option>
+    </select>
+  </label>
+  <label class="lbl">Letra:
+    <select id="fontSel">
+      <option value="sistema">Normal</option>
+      <option value="oswald">Oswald (condensada)</option>
+      <option value="bebas">Bebas Neue (grande)</option>
+      <option value="montserrat">Montserrat (moderna)</option>
+    </select>
+  </label>
+  <div class="bar" id="login"></div>
+</footer>
+
+<script>
+const GROUPS = ['A','B','C','D','E','F','G','H','I','J'];
+const KEY = 'torneo-padel-v3';
+const PER_GROUP = 4;
+
+function freshState(n = 28){
+  return {
+    players: Array.from({length:n}, (_,i) => ({
+      id: 'p'+(i+1),
+      name: 'Jugador '+(i+1),
+      grp: GROUPS[Math.floor(i/PER_GROUP)]
+    })),
+    jornadas: [],
+    current: 0
+  };
+}
+
+let S;
+try{ S = JSON.parse(localStorage.getItem(KEY)); }catch(e){ S = null; }
+if(!S || !Array.isArray(S.players) || !Array.isArray(S.jornadas)) S = freshState();
+if(S.current >= S.jornadas.length) S.current = 0;
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+// ---------- acceso: admin con contraseña, invitados solo ven ----------
+// Modo de uso (sin contraseña): 'observador' solo ve; 'admin' puede editar. Se elige en la parte de abajo.
+const MODO_KEY = 'liga-modo';
+const isAdmin = () => { try{ return localStorage.getItem(MODO_KEY) === 'admin'; }catch(e){ return false; } };
+
+let tab = 'jornada';
+let sortKey = 'pos', sortDir = 1;
+
+// ---------- helpers ----------
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P = id => S.players.find(p => p.id === id);
+const pname = id => P(id) ? P(id).name : '?';
+const nm = id => esc(pname(id));
+const cur = () => S.jornadas[S.current];
+const maxNum = () => S.jornadas.length ? Math.max(...S.jornadas.map(j => j.num)) : 0;
+const groupsOf = () => GROUPS.slice(0, Math.max(1, Math.round(S.players.length / PER_GROUP)));
+const groupOf = (jor, id) => jor ? jor.groups[id] : P(id).grp;
+// Ausentes por jornada: { idJugador: 'nombre del sustituto' } ('' si no hay sustituto)
+const ausOf = (jor,id) => (jor && jor.ausentes && Object.prototype.hasOwnProperty.call(jor.ausentes,id)) ? jor.ausentes[id] : null;
+const isAus = (jor,id) => ausOf(jor,id) !== null;
+// Nombre para mostrar: si faltó, indica quién lo sustituyó (el sustituto no suma a la tabla)
+const pshow = (jor,id) => isAus(jor,id) ? `${pname(id)} (ausente${ausOf(jor,id) ? ' · sust.: ' + ausOf(jor,id) : ''})` : pname(id);
+const members = (jor, L) => S.players.filter(p => groupOf(jor, p.id) === L).map(p => p.id);
+const defCmp = (x,y) => y.pts-x.pts || y.dif-x.dif || y.jg-x.jg || x.name.localeCompare(y.name);
+const sameRank = (x,y) => x.pts===y.pts && x.dif===y.dif && x.jg===y.jg;
+
+// Partidos de un grupo: 3 combinaciones de parejas (2 contra 2)
+function groupMatches(jor, L){
+  const ids = members(jor, L).sort();
+  if(ids.length !== 4) return [];
+  const [a,b,c,d] = ids;
+  return [[[a,b],[c,d]], [[a,c],[b,d]], [[a,d],[b,c]]].map(([t1,t2]) => ({
+    key: t1.join('+') + '/' + t2.join('+'),
+    t1, t2, L
+  }));
+}
+
+function getResult(jor, m){
+  const r = jor.results[m.key];
+  if(!r) return null;
+  const {g1, g2} = r;
+  if(!Number.isInteger(g1) || !Number.isInteger(g2)) return null;
+  const w = g1>g2 ? 1 : g2>g1 ? 2 : (r.w || null);
+  if(!w) return null;
+  return {g1, g2, w};
+}
+
+function setResult(jor, m, v1, v2, w){
+  const toN = v => { const n = parseInt(v,10); return Number.isInteger(n) && n>=0 ? n : null; };
+  jor.results[m.key] = {g1: toN(v1), g2: toN(v2), w: w ? +w : null};
+}
+
+// Posiciones individuales dentro de un grupo para una jornada
+function standings(jor, L){
+  const ids = members(jor, L);
+  const R = Object.fromEntries(ids.map(id => [id, {id, name: pname(id), pj:0, pts:0, jg:0, jp:0}]));
+  for(const m of groupMatches(jor, L)){
+    const r = getResult(jor, m);
+    if(!r) continue;
+    // Un jugador ausente no suma nada; el sustituto no se registra en la tabla
+    for(const id of m.t1){ if(isAus(jor,id)) continue; const x = R[id]; x.pj++; x.jg += r.g1; x.jp += r.g2; if(r.w===1) x.pts++; }
+    for(const id of m.t2){ if(isAus(jor,id)) continue; const x = R[id]; x.pj++; x.jg += r.g2; x.jp += r.g1; if(r.w===2) x.pts++; }
+  }
+  const rows = Object.values(R);
+  rows.forEach(r => r.dif = r.jg - r.jp);
+  // Jugador ausente en la jornada: 0 puntos y 0 en marcadores (PJ, JG, JP y DIF en 0).
+  // Los marcadores que hizo el sustituto no se le suman a él en la tabla general:
+  // el sustituto no se registra en la tabla, solo juega en su lugar.
+  for(const r of rows){
+    if(isAus(jor, r.id)){
+      r.pj = 0; r.pts = 0; r.jg = 0; r.jp = 0; r.dif = 0;
+    }
+  }
+  // Los ausentes quedan al final: por defecto bajan
+  rows.sort((x,y) => (isAus(jor,x.id)-isAus(jor,y.id)) || defCmp(x,y));
+  return rows;
+}
+
+// k = jugadores que suben y bajan (1 o 2). Grupo A no sube, último grupo no baja.
+function mvmt(jor, L, pos){
+  const k = jor.k || 2;
+  const gl = groupsOf();
+  const li = gl.indexOf(L), last = gl.length - 1;
+  if(pos <= k && li > 0) return 'up';
+  if(pos > PER_GROUP - k && li < last) return 'down';
+  return 'stay';
+}
+
+function nextGroups(jor){
+  const ng = {};
+  const gl = groupsOf();
+  for(const L of gl){
+    const li = gl.indexOf(L);
+    standings(jor, L).forEach((r,i) => {
+      const mv = mvmt(jor, L, i+1);
+      ng[r.id] = mv==='up' ? gl[li-1] : mv==='down' ? gl[li+1] : L;
+    });
+  }
+  return ng;
+}
+
+function pendingCount(jor){
+  let n = 0;
+  for(const L of groupsOf()) for(const m of groupMatches(jor, L)) if(!getResult(jor, m)) n++;
+  return n;
+}
+
+// Tabla general: suma de todas las jornadas registradas
+function general(){
+  const T = Object.fromEntries(S.players.map(p => [p.id, {id:p.id, name:p.name, pj:0, pts:0, jg:0, jp:0}]));
+  for(const jor of S.jornadas) for(const L of groupsOf()) for(const r of standings(jor, L)){
+    const t = T[r.id]; if(!t) continue;
+    t.pj += r.pj; t.pts += r.pts; t.jg += r.jg; t.jp += r.jp;
+  }
+  const rows = Object.values(T);
+  rows.forEach(r => r.dif = r.jg - r.jp);
+  return rows;
+}
+
+// ---------- acciones ----------
+// Muestra avisos dentro de la página (confirm/alert pueden estar bloqueados en el visor)
+let msgTimer = null;
+function notify(text){
+  const el = document.getElementById('msg');
+  el.textContent = text;
+  el.style.color = 'var(--warn)';
+  clearTimeout(msgTimer);
+  msgTimer = setTimeout(() => el.textContent = '', 6000);
+}
+
+function setParticipants(n){
+  const actual = S.players.length;
+  if(n < actual){
+    S.players = S.players.slice(0, n);
+    notify(`Participantes: ${n}. Se quitaron los últimos ${actual-n}.`);
+  } else {
+    for(let i = actual; i < n; i++)
+      S.players.push({id:'p'+(i+1), name:'Jugador '+(i+1), grp:GROUPS[Math.floor(i/PER_GROUP)]});
+    notify(`Participantes: ${n}.`);
+  }
+  save(); render();
+}
+
+function startTorneo(){
+  if(S.jornadas.length) return;
+  const bad = groupsOf().filter(L => S.players.filter(p => p.grp === L).length !== PER_GROUP);
+  if(bad.length){ notify('Cada grupo debe tener 4 jugadores. Revisa los grupos: ' + bad.join(', ')); return; }
+  const groups = {};
+  S.players.forEach(p => groups[p.id] = p.grp);
+  S.jornadas.push({num:1, groups, results:{}, k:2});
+  S.current = 0; tab = 'jornada'; save(); render();
+}
+
+// Descarga un respaldo completo (JSON) y devuelve el nombre del archivo
+function downloadBackup(label){
+  const stamp = new Date().toISOString().slice(0,16).replace(/[:T]/g,'-');
+  const name = `liga-respaldo-${label}-${stamp}.json`;
+  const blob = new Blob([JSON.stringify(S,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  return name;
+}
+
+// Leyenda fija (no desaparece sola) con la ubicación del respaldo
+function showBackupBanner(html){
+  const el = document.getElementById('backup');
+  el.innerHTML = html + ' <button class="btn" id="btnBanner" style="padding:2px 10px;margin-left:6px">Cerrar</button>';
+  el.style.display = '';
+}
+
+function nextJornada(){
+  const jor = cur();
+  const pend = pendingCount(jor);
+  const k = jor.k || 2;
+  const nueva = maxNum()+1;
+
+  // 1) Respaldo automático ANTES de generar la nueva jornada
+  const file = downloadBackup(`antes-jornada-${nueva}`);
+
+  // 2) Generar la jornada
+  notify(`Jornada ${nueva} generada con ${k===1?'1 que sube y 1 que baja':'2 que suben y 2 que bajan'} por grupo.` +
+    (pend ? ` Ojo: faltaban ${pend} partido(s) en la Jornada ${jor.num}.` : ''));
+  S.jornadas.push({num: nueva, groups: nextGroups(jor), results:{}, k:2});
+  S.current = S.jornadas.length-1;
+  tab = 'jornada'; save(); render();
+
+  // 3) Leyenda con la ubicación del respaldo
+  showBackupBanner(`✔ Respaldo guardado: <b>${esc(file)}</b><br>
+    Se descargó a la carpeta de <b>Descargas</b> de este dispositivo (o la carpeta que tengas configurada en tu navegador).
+    Guárdalo en Drive o en otro lugar seguro.`);
+}
+
+function exportData(){
+  const blob = new Blob([JSON.stringify(S,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'torneo-padel.json';
+  a.click();
+}
+
+function importData(file){
+  const fr = new FileReader();
+  fr.onload = () => {
+    try{
+      const d = JSON.parse(fr.result);
+      if(!Array.isArray(d.players) || !Array.isArray(d.jornadas)) throw new Error();
+      S = d; if(S.current >= S.jornadas.length) S.current = 0;
+      save(); render();
+    }catch(e){ notify('Archivo no válido.'); }
+  };
+  fr.readAsText(file);
+}
+
+// ---------- vistas ----------
+function viewJornada(){
+  if(!S.jornadas.length){
+    return `<div class="card empty">
+      <h3>Liga sin iniciar</h3>
+      <p class="hint">Ve a <b>Jugadores</b>, elige cuántos participantes habrá, escribe sus nombres y grupos, y luego pulsa <b>Iniciar liga</b>.</p>
+      <button class="btn primary" data-tab="jugadores">Ir a Jugadores</button>
+    </div>`;
+  }
+  const jor = cur();
+  const k = jor.k || 2;
+  const opts = S.jornadas.map((j,i) => `<option value="${i}" ${i===S.current?'selected':''}>Jornada ${j.num}</option>`).join('');
+  const pend = pendingCount(jor);
+  let html = `
+    <div class="bar">
+      <select id="selJor">${opts}</select>
+      <label class="lbl">Al avanzar:
+        <select id="selK" class="adm">
+          <option value="2" ${k===2?'selected':''}>suben 2 y bajan 2</option>
+          <option value="1" ${k===1?'selected':''}>suben 1 y bajan 1</option>
+        </select>
+      </label>
+      <button class="btn primary adm" id="btnNext">Generar jornada ${maxNum()+1}</button>
+    </div>
+    <p class="hint">${pend ? `Faltan ${pend} partido(s) por registrar.` : 'Todos los partidos registrados ✔'}<br>
+    Parejas 2 contra 2. Cada grupo juega 3 partidos: cada jugador hace pareja una vez con cada compañero del grupo.
+    Set a 6 juegos o 20 min (lo que pase primero). Cada jugador de la pareja ganadora suma 1 punto.
+    Jugador ausente: 0 puntos y 0 en marcadores (los marcadores del sustituto no se le suman en la tabla general).
+    Desempate: PTS → DIF → JG. Si el marcador queda empatado, elige la pareja ganadora.</p>
+    <div class="grid">`;
+
+  for(const L of groupsOf()){
+    const ids = members(jor, L);
+    const st = standings(jor, L);
+    const warn = st.length>=3 && st[1].pj>0 && sameRank(st[1], st[2]);
+    const hz = (jor.horarios||{})[L] || {};
+    html += `<section class="card"><h3>Grupo ${L}</h3>
+      <div class="bar" style="margin:6px 0 8px;justify-content:flex-start">
+        <input type="date" class="adm" data-horario="${L}" data-f="fecha" value="${esc(hz.fecha||'')}">
+        <input type="time" class="adm" data-horario="${L}" data-f="hora" value="${esc(hz.hora||'')}">
+        <input type="text" class="adm" placeholder="Cancha" data-horario="${L}" data-f="cancha" value="${esc(hz.cancha||'')}" style="width:110px">
+        <span class="lbl" style="width:100%">${esc(fmtFecha(hz.fecha)||'Elige una fecha para ver el día')}</span>
+      </div>`;
+    if(ids.length !== 4) html += `<p class="warn">El grupo debe tener 4 jugadores (tiene ${ids.length}).</p>`;
+
+    for(const m of groupMatches(jor, L)){
+      const r = jor.results[m.key] || {};
+      const res = getResult(jor, m);
+      const tie = Number.isInteger(r.g1) && Number.isInteger(r.g2) && r.g1===r.g2;
+      const t1 = m.t1.map(id => esc(pshow(jor,id))).join(' + ');
+      const t2 = m.t2.map(id => esc(pshow(jor,id))).join(' + ');
+      html += `
+        <div class="match" data-key="${esc(m.key)}" data-g="${L}">
+          <span class="pn r ${res&&res.w===1?'win':''}">${t1}</span>
+          <span class="sc">
+            <input type="number" min="0" max="99" value="${r.g1 ?? ''}" data-k="1">
+            <b>–</b>
+            <input type="number" min="0" max="99" value="${r.g2 ?? ''}" data-k="2">
+          </span>
+          <span class="pn ${res&&res.w===2?'win':''}">${t2}</span>
+          ${tie ? `<select data-k="w">
+            <option value="">¿Qué pareja ganó el set?</option>
+            <option value="1" ${r.w===1?'selected':''}>${t1}</option>
+            <option value="2" ${r.w===2?'selected':''}>${t2}</option>
+          </select>` : ''}
+        </div>`;
+    }
+
+    html += `<table class="st"><thead><tr>
+      <th>#</th><th>Jugador</th><th>PJ</th><th>PTS</th><th>JG</th><th>JP</th><th>DIF</th><th>Clasif.</th>
+      </tr></thead><tbody>`;
+    st.forEach((r,i) => {
+      const mv = mvmt(jor, L, i+1);
+      const lab = mv==='up' ? '<span class="up">⬆ Sube</span>'
+                : mv==='down' ? '<span class="down">⬇ Baja</span>'
+                : '<span class="stay">Se queda</span>';
+      html += `<tr>
+        <td>${i+1}</td><td class="l">${esc(pshow(jor,r.id))}</td><td>${r.pj}</td>
+        <td><b>${r.pts}</b></td><td>${r.jg}</td><td>${r.jp}</td>
+        <td>${r.dif>0?'+':''}${r.dif}</td><td>${(r.pj||isAus(jor,r.id))?lab:''}</td></tr>`;
+    });
+    html += `</tbody></table>`;
+    if(warn) html += `<p class="warn">⚠ Empate en el límite de clasificación. Revisa resultados antes de generar la siguiente jornada.</p>`;
+    html += `</section>`;
+  }
+  return html + `</div>`;
+}
+
+function viewGeneral(){
+  if(!S.jornadas.length) return `<p class="hint">Aún no empieza la liga.</p>`;
+  const rows = general();
+  const ranked = [...rows].sort(defCmp);
+  ranked.forEach((r,i) => r.pos = i+1);
+  const sorted = [...ranked].sort((x,y) => {
+    const a = x[sortKey], b = y[sortKey];
+    const c = typeof a === 'string' ? a.localeCompare(b) : a-b;
+    return c*sortDir;
+  });
+  const th = (k,l) => `<th data-sort="${k}">${l}${sortKey===k ? (sortDir>0?' ▲':' ▼') : ''}</th>`;
+  return `
+    <p class="hint">Suma de todas las jornadas registradas. Toca un encabezado para ordenar.</p>
+    <div class="tablewrap"><table class="gen"><thead><tr>
+      ${th('pos','POS')}${th('name','JUGADOR')}${th('pts','PTS')}${th('dif','DIF')}${th('jg','JG')}${th('jp','JP')}${th('pj','PJ')}
+    </tr></thead><tbody>
+      ${sorted.map(r => `<tr>
+        <td>${r.pos}</td><td class="l">${esc(r.name)}</td><td><b>${r.pts}</b></td>
+        <td>${r.dif>0?'+':''}${r.dif}</td><td>${r.jg}</td><td>${r.jp}</td><td>${r.pj}</td>
+      </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function viewReglas(){
+  return `
+    <div class="card" style="max-width:820px;margin:0 auto">
+      <h3>Reglas de la liga</h3>
+      <p>4 jugadores en una cancha, todos contra todos, 20 minutos por partido cambiando de pareja. Los que ganen en esos 20 minutos suman 1 punto, los que pierden 0 y los que faltan 0 puntos. Para la clasificación, además de los puntos, se consideran los marcadores.</p>
+      <p>Al inicio se accede como administrador y se configuran el tipo de letra, los colores de pantalla y el logo.</p>
+      <h3>Funcionamiento</h3>
+      <ol style="line-height:1.7;padding-left:20px">
+        <li>Definir el número de participantes, mínimo 8 participantes, subiendo en pares hasta 40 participantes.</li>
+        <li>Agregar el nombre de los participantes.</li>
+        <li>Presionar "Iniciar jornada".</li>
+        <li>Definir en esa jornada si suben y bajan 2, o si sube y baja 1.</li>
+        <li>Programar la fecha, la hora y la cancha en la que se jugará.</li>
+        <li>Seleccionar la imagen "Rol de juegos" para que genere el rol semanal.</li>
+        <li>Poner los resultados de la jornada. Si faltó un jugador, ir a "Tabla de jugadores", seleccionar "Ausente" y quién lo sustituyó, cambiar a "Jornada" y terminar de poner los resultados (el que faltó tiene 0 y 0 en marcadores y baja automáticamente de grupo).</li>
+        <li>Al terminar la jornada, ir a la imagen "Tabla general" y publicarla.</li>
+        <li>Seleccionar "Generar Jornada 2" y seguir desde el paso número 4 en adelante, para todas las jornadas siguientes.</li>
+      </ol>
+    </div>`;
+}
+
+function viewPlayers(){
+  const started = S.jornadas.length > 0;
+  const jor = started ? cur() : null;
+  const gl = groupsOf();
+  const counts = gl.map(L => `${L}: ${S.players.filter(p => groupOf(jor,p.id)===L).length}`).join(' · ');
+  const grpOpts = id => ['',...gl].map(L => `<option value="${L}" ${(groupOf(jor,id)||'')===L?'selected':''}>${L||'—'}</option>`).join('');
+  const intro = started
+    ? `Liga en la Jornada ${jor.num}. Aquí puedes corregir nombres y cambiar de grupo solo en la jornada actual.`
+    : `Elige cuántos participantes habrá (múltiplo de 4), escribe sus nombres y el grupo de cada uno.`;
+  const nOpts = [8,12,16,20,24,28,32,36,40].map(n => `<option value="${n}" ${S.players.length===n?'selected':''}>${n} participantes (${n/4} grupos)</option>`).join('');
+  const setup = started ? '' : `
+    <div class="bar">
+      <label class="lbl">Participantes:
+        <select id="selN" class="adm">${nOpts}</select>
+      </label>
+      <button class="btn primary adm" id="btnStart">Iniciar liga (Jornada 1)</button>
+    </div>`;
+  return `
+    <p class="hint">${intro}<br>Jugadores por grupo → ${counts}</p>
+    ${setup}
+    <div class="tablewrap"><table class="gen"><thead><tr>
+      <th>#</th><th>Nombre</th><th>Grupo${started?' (J'+jor.num+')':''}</th>${started?'<th>Ausente</th><th>Sustituto</th>':''}
+    </tr></thead><tbody>
+      ${S.players.map((p,i) => `<tr data-id="${p.id}">
+        <td>${i+1}</td>
+        <td><input type="text" data-f="name" value="${esc(p.name)}"></td>
+        <td><select data-f="grp">${grpOpts(p.id)}</select></td>
+        ${started ? `<td><input type="checkbox" data-aus-id="${p.id}" ${isAus(jor,p.id)?'checked':''}></td>
+        <td><input type="text" data-sust-id="${p.id}" value="${esc(ausOf(jor,p.id)||'')}" placeholder="Nombre" ${isAus(jor,p.id)?'':'disabled'} style="width:130px"></td>` : ''}
+      </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function render(){
+  document.body.classList.toggle('guest', !isAdmin());
+  renderLogin();
+  document.querySelectorAll('nav .btn').forEach(b => b.classList.toggle('on', b.dataset.tab===tab));
+  const app = document.getElementById('app');
+  app.innerHTML = tab==='jornada' ? viewJornada() : tab==='general' ? viewGeneral() : tab==='reglas' ? viewReglas() : viewPlayers();
+}
+
+// ---------- eventos ----------
+document.querySelectorAll('nav .btn').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
+
+const app = document.getElementById('app');
+
+app.addEventListener('change', e => {
+  const t = e.target;
+
+  if(t.id === 'selJor'){ S.current = +t.value; save(); render(); return; }
+  if(!isAdmin()){ render(); return; }
+  if(t.id === 'selK'){ cur().k = +t.value; save(); render(); return; }
+  // Ausencias y sustitutos (por jornada)
+  if(t.dataset.ausId || t.dataset.sustId){
+    const jor = cur(); jor.ausentes = jor.ausentes || {};
+    if(t.dataset.ausId){
+      const id = t.dataset.ausId;
+      if(t.checked) jor.ausentes[id] = ''; else delete jor.ausentes[id];
+    } else {
+      const id = t.dataset.sustId;
+      if(isAus(jor,id)) jor.ausentes[id] = t.value.trim();
+    }
+    save(); render(); return;
+  }
+  if(t.dataset.horario){
+    const jor = cur(); jor.horarios = jor.horarios || {};
+    const h = jor.horarios[t.dataset.horario] || {};
+    h[t.dataset.f] = t.value;
+    jor.horarios[t.dataset.horario] = h;
+    save(); render(); return;
+  }
+  if(t.id === 'selN'){ setParticipants(+t.value); return; }
+
+  const row = t.closest('.match');
+  if(row){
+    const L = row.dataset.g, key = row.dataset.key;
+    const m = groupMatches(cur(), L).find(x => x.key === key);
+    if(!m) return;
+    const v1 = row.querySelector('[data-k="1"]').value;
+    const v2 = row.querySelector('[data-k="2"]').value;
+    const w = row.querySelector('[data-k="w"]')?.value || '';
+    setResult(cur(), m, v1, v2, w);
+    save(); render(); return;
+  }
+
+  const tr = t.closest('tr[data-id]');
+  if(tr){
+    const p = P(tr.dataset.id);
+    const f = t.dataset.f;
+    if(f === 'name'){
+      p.name = t.value.trim() || p.name;
+    } else if(f === 'grp'){
+      if(S.jornadas.length){
+        if(t.value) cur().groups[p.id] = t.value; else delete cur().groups[p.id];
+      } else {
+        p.grp = t.value;
+      }
+    }
+    save(); render();
+  }
+});
+
+app.addEventListener('click', e => {
+  const th = e.target.closest('th[data-sort]');
+  if(th){
+    const k = th.dataset.sort;
+    if(sortKey===k) sortDir *= -1;
+    else { sortKey = k; sortDir = (k==='name'||k==='pos') ? 1 : -1; }
+    render(); return;
+  }
+  const dt = e.target.closest('[data-tab]');
+  if(dt){ tab = dt.dataset.tab; render(); return; }
+  if(!isAdmin()) return;
+  if(e.target.closest('#btnNext')) nextJornada();
+  if(e.target.closest('#btnStart')) startTorneo();
+});
+
+document.getElementById('btnExp').onclick = exportData;
+document.getElementById('btnImp').onclick = () => { if(isAdmin()) document.getElementById('fileImp').click(); };
+
+// Selector de modo: Observador (solo ver) o Administrador (editar)
+function renderLogin(){
+  const el = document.getElementById('login');
+  el.innerHTML = `<label class="lbl">Modo:
+    <select id="modoSel">
+      <option value="observador" ${isAdmin()?'':'selected'}>Observador (solo ver)</option>
+      <option value="admin" ${isAdmin()?'selected':''}>Administrador (editar)</option>
+    </select>
+  </label>`;
+}
+document.addEventListener('change', e => {
+  if(e.target.id !== 'modoSel') return;
+  try{ localStorage.setItem(MODO_KEY, e.target.value); }catch(err){}
+  notify(e.target.value === 'admin' ? 'Modo administrador activo.' : 'Modo observador.');
+  render();
+});
+document.getElementById('fileImp').onchange = e => { if(e.target.files[0]) importData(e.target.files[0]); };
+let resetArmed = false, resetTimer = null, resetCount = 0;
+document.getElementById('btnReset').onclick = e => {
+  if(!isAdmin()) return;
+  const b = e.currentTarget;
+  // 1) Antes de borrar, generar primero un respaldo automático
+  if(!resetArmed){
+    const file = downloadBackup('antes-de-borrar-liga');
+    showBackupBanner(`✔ Respaldo guardado antes de borrar: <b>${esc(file)}</b><br>
+      Se descargó a la carpeta de <b>Descargas</b> de este dispositivo (o la carpeta que tengas configurada en tu navegador).
+      Guárdalo en Drive o en otro lugar seguro.`);
+    notify('Se generó un respaldo antes de borrar. Para borrar la liga, pulsa 5 veces el botón.');
+    resetArmed = true;
+    resetCount = 1;
+    b.textContent = 'Pulsa 5 veces para borrar (1/5)';
+    b.style.borderColor = 'var(--warn)';
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => { resetArmed = false; resetCount = 0; b.textContent = 'Nueva liga (borrar todo)'; b.style.borderColor = ''; }, 15000);
+    return;
+  }
+  resetCount++;
+  if(resetCount < 5){
+    b.textContent = `Pulsa 5 veces para borrar (${resetCount}/5)`;
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => { resetArmed = false; resetCount = 0; b.textContent = 'Nueva liga (borrar todo)'; b.style.borderColor = ''; }, 15000);
+    return;
+  }
+  resetArmed = false; resetCount = 0; clearTimeout(resetTimer);
+  S = freshState(); save(); tab = 'jugadores'; b.textContent = 'Nueva liga (borrar todo)'; b.style.borderColor = '';
+  notify('Liga reiniciada. Se guardó un respaldo antes de borrar.'); render();
+};
+
+
+// ---------- imágenes para compartir (PNG) ----------
+function newCanvas(W,H){
+  // Se dibuja al doble de tamaño para que la imagen salga más nítida
+  const c = document.createElement('canvas'); c.width = W*2; c.height = H*2;
+  const ctx = c.getContext('2d');
+  ctx.scale(2,2);
+  ctx.fillStyle = '#0b0d0a'; ctx.fillRect(0,0,W,H);
+  return {c, ctx};
+}
+function fitText(ctx,text,maxW){
+  text = String(text);
+  if(ctx.measureText(text).width <= maxW) return text;
+  while(text.length > 1 && ctx.measureText(text+'…').width > maxW) text = text.slice(0,-1);
+  return text+'…';
+}
+// Logo para las imágenes: se sube desde la página (admin) y se guarda en el navegador, reducido
+const LOGO_KEY = 'torneo-logo-liga';
+const LOGO = new Image();
+let LOGO_OK = false;
+// Muestra el logo subido en el encabezado; si no hay, queda el texto PÁDEL LIGA
+function showHeaderLogo(){
+  const img = document.getElementById('logoImg'), txt = document.getElementById('logoTxt');
+  if(!img || !txt) return;
+  if(LOGO_OK){ img.src = LOGO.src; img.style.display = ''; txt.style.display = 'none'; }
+  else { img.style.display = 'none'; txt.style.display = ''; }
+}
+try{
+  const saved = localStorage.getItem(LOGO_KEY);
+  if(saved){ LOGO.onload = () => { LOGO_OK = true; showHeaderLogo(); }; LOGO.src = saved; }
+}catch(e){}
+document.getElementById('fileLogo').onchange = e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if(!f || !isAdmin()) return;
+  const im = new Image();
+  im.onload = () => {
+    const h = 160, w = Math.round(im.width*h/im.height);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(im, 0, 0, w, h);
+    const data = c.toDataURL('image/png');
+    try{
+      localStorage.setItem(LOGO_KEY, data);
+      LOGO.onload = () => { LOGO_OK = true; showHeaderLogo(); }; LOGO.src = data;
+      notify('Logo guardado. Aparecerá en las imágenes.');
+    }catch(err){ notify('No se pudo guardar el logo.'); }
+  };
+  im.src = URL.createObjectURL(f);
+};
+
+// Encabezado con el estilo de los carteles de la liga: título blanco, subtítulo lima y línea lima
+function drawPosterHeader(ctx,W,title,line2,brand){
+  if(LOGO_OK){
+    const hgt = 84, wid = Math.min(170, LOGO.width*hgt/LOGO.height);
+    ctx.drawImage(LOGO, 30, 18, wid, hgt);
+  }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 50px Anton, Impact, sans-serif';
+  ctx.fillText(title, W/2, 50);
+  ctx.fillStyle = '#c6f432'; ctx.font = 'bold 38px Anton, Impact, sans-serif';
+  ctx.fillText(line2, W/2, 100);
+  ctx.font = '14px system-ui, sans-serif';
+  ctx.fillText(brand, W/2, 128);
+  ctx.fillStyle = '#c6f432'; ctx.fillRect(W/2-260, 142, 520, 2);
+  ctx.textAlign = 'left';
+}
+function drawHeaderImg(ctx,W,title,sub){
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 44px Anton, Impact, sans-serif';
+  ctx.fillText(title, W/2, 58);
+  ctx.fillStyle = '#c6f432'; ctx.font = '20px system-ui, sans-serif';
+  ctx.fillText(sub, W/2, 96);
+  ctx.fillStyle = '#b0173d'; ctx.fillRect(0,118,W,3);
+  ctx.textAlign = 'left';
+}
+function downloadCanvas(c,baseName){
+  // Firma pequeña "AAD23" en la esquina inferior derecha
+  const fctx = c.getContext('2d');
+  fctx.setTransform(1,0,0,1,0,0);
+  fctx.font = '22px Anton, Impact, sans-serif';
+  fctx.textAlign = 'right'; fctx.textBaseline = 'alphabetic';
+  fctx.fillStyle = 'rgba(151,160,140,0.7)';
+  fctx.fillText('AAD', c.width - 50, c.height - 12);
+  fctx.fillStyle = 'rgba(176,23,61,0.9)';
+  fctx.fillText('23', c.width - 14, c.height - 12);
+  const fmt = document.getElementById('fmtImg').value;
+  const mime = fmt === 'jpg' ? 'image/jpeg' : 'image/png';
+  const name = baseName + '.' + fmt;
+  c.toBlob(blob => {
+    if(!blob){ notify('No se pudo generar la imagen.'); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    notify('Imagen generada.');
+  }, mime, 0.95);
+}
+const BLOCK_ROW = 28;
+function groupBlockH(jor,L){
+  return 44 + 28 + standings(jor,L).length*BLOCK_ROW + 12 + 22 + groupMatches(jor,L).length*26 + 16;
+}
+function drawGroupBlock(ctx,jor,L,x,y,w){
+  const h = groupBlockH(jor,L);
+  ctx.fillStyle = '#12160f'; ctx.fillRect(x,y,w,h);
+  ctx.strokeStyle = '#c6f432'; ctx.lineWidth = 2; ctx.strokeRect(x+1,y+1,w-2,h-2);
+  ctx.fillStyle = '#c6f432'; ctx.fillRect(x+12,y+10,120,30);
+  ctx.fillStyle = '#0b0d0a'; ctx.font = 'bold 18px Anton, Impact, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('GRUPO '+L, x+72, y+25);
+
+  let cy = y+44;
+  const cPts = x+w-200, cJg = x+w-150, cJp = x+w-100, cDif = x+w-45;
+  const nameX = x+52, nameW = (x+w-225) - nameX;
+  ctx.fillStyle = '#c6f432'; ctx.fillRect(x+8, cy, w-16, 28);
+  ctx.fillStyle = '#0b0d0a'; ctx.font = 'bold 13px system-ui, sans-serif';
+  ctx.textAlign = 'left'; ctx.fillText('JUGADOR', nameX, cy+14);
+  ctx.textAlign = 'center';
+  ctx.fillText('PTS', cPts, cy+14); ctx.fillText('JG', cJg, cy+14);
+  ctx.fillText('JP', cJp, cy+14); ctx.fillText('DIF', cDif, cy+14);
+  cy += 28;
+
+  standings(jor,L).forEach((r,i) => {
+    const mv = mvmt(jor,L,i+1);
+    const mid = cy + BLOCK_ROW/2;
+    ctx.fillStyle = i%2 ? '#1c2118' : '#161a14';
+    ctx.fillRect(x+4,cy,w-8,BLOCK_ROW);
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = mv==='up' ? '#c6f432' : mv==='down' ? '#ff7a7a' : '#f1f3ee';
+    ctx.font = 'bold 15px system-ui, sans-serif';
+    const mark = r.pj ? (mv==='up' ? ' ▲' : mv==='down' ? ' ▼' : '') : '';
+    ctx.fillText(`${i+1}${mark}`, x+12, mid);
+    ctx.fillStyle = '#f1f3ee'; ctx.font = '15px system-ui, sans-serif';
+    ctx.fillText(fitText(ctx,pshow(jor,r.id),nameW), nameX, mid);
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 15px system-ui, sans-serif';
+    ctx.fillText(String(r.pts), cPts, mid);
+    ctx.font = '15px system-ui, sans-serif';
+    ctx.fillText(String(r.jg), cJg, mid);
+    ctx.fillText(String(r.jp), cJp, mid);
+    ctx.fillText((r.dif>0?'+':'')+r.dif, cDif, mid);
+    cy += BLOCK_ROW;
+  });
+
+  cy += 12;
+  ctx.fillStyle = '#97a08c'; ctx.font = 'bold 13px system-ui, sans-serif';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('PARTIDOS', x+12, cy+8);
+  cy += 22;
+  const mid = x + w/2, side = w/2 - 70;
+  for(const m of groupMatches(jor,L)){
+    const res = getResult(jor,m);
+    const t1 = m.t1.map(id => pshow(jor,id)).join(' + '), t2 = m.t2.map(id => pshow(jor,id)).join(' + ');
+    const cyM = cy + 13;
+    ctx.font = '14px system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillStyle = res && res.w===1 ? '#c6f432' : '#f1f3ee';
+    ctx.fillText(fitText(ctx,t1,side), mid-50, cyM);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#c6f432'; ctx.font = 'bold 14px system-ui, sans-serif';
+    ctx.fillText(res ? `${res.g1}-${res.g2}` : '—', mid, cyM);
+    ctx.textAlign = 'left';
+    ctx.font = '14px system-ui, sans-serif';
+    ctx.fillStyle = res && res.w===2 ? '#c6f432' : '#f1f3ee';
+    ctx.fillText(fitText(ctx,t2,side), mid+50, cyM);
+    cy += 26;
+  }
+}
+
+// Descarga varias hojas (PNG/JPG) con una pausa entre cada una para que el navegador no las bloquee
+function downloadSheets(list){
+  list.forEach((s,i) => setTimeout(() => downloadCanvas(s.c, s.name), i*700));
+  if(list.length > 1) notify(`Se generaron ${list.length} hojas.`);
+}
+// Trozos de tamaño n
+function chunk(arr, n){
+  const out = [];
+  for(let i=0; i<arr.length; i+=n) out.push(arr.slice(i, i+n));
+  return out;
+}
+
+// Resultados: 4 grupos por hoja (2 columnas x 2 filas)
+function exportJornadaPNG(){
+  if(!S.jornadas.length){ notify('Aún no empieza la liga.'); return; }
+  const jor = cur(), W = 1000, PAD = 30, GAP = 20, colW = (W - PAD*2 - GAP) / 2;
+  const sheets = chunk(groupsOf(), 4);
+  const out = sheets.map((grp, si) => {
+    const rowsN = Math.ceil(grp.length/2);
+    const rowH = [];
+    for(let r=0; r<rowsN; r++){
+      const a = grp[2*r], b = grp[2*r+1];
+      rowH.push(Math.max(groupBlockH(jor,a), b ? groupBlockH(jor,b) : 0));
+    }
+    const H = 165 + rowH.reduce((s,h) => s+h+16, 0) + 20;
+    const {c,ctx} = newCanvas(W,H);
+    const sub = sheets.length > 1 ? ` · HOJA ${si+1}` : '';
+    drawPosterHeader(ctx, W, 'RESULTADOS', `JORNADA ${jor.num}${sub}`, 'LIGA DE PÁDEL');
+    let y = 165;
+    for(let r=0; r<rowsN; r++){
+      drawGroupBlock(ctx, jor, grp[2*r], PAD, y, colW);
+      if(grp[2*r+1]) drawGroupBlock(ctx, jor, grp[2*r+1], PAD+colW+GAP, y, colW);
+      y += rowH[r] + 16;
+    }
+    return {c, name: `liga-jornada-${jor.num}` + (sheets.length > 1 ? `-hoja-${si+1}` : '')};
+  });
+  downloadSheets(out);
+}
+
+// Fecha como "LUNES 23 DE OCTUBRE" y hora como "6:00 PM"
+function fmtFecha(f){
+  if(!f) return '';
+  const [y,m,d] = f.split('-').map(Number);
+  const dias = ['DOMINGO','LUNES','MARTES','MIÉRCOLES','JUEVES','VIERNES','SÁBADO'];
+  const meses = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+  return `${dias[new Date(y,m-1,d).getDay()]} ${d} DE ${meses[m-1]}`;
+}
+function fmtHora(h){
+  if(!h) return '';
+  const [H,M] = h.split(':').map(Number);
+  return `${((H+11)%12)+1}:${String(M).padStart(2,'0')} ${H>=12?'PM':'AM'}`;
+}
+
+// Rol de juegos: grupos ordenados por fecha y hora, con cancha y los 3 partidos de cada grupo
+function exportRolPNG(){
+  if(!S.jornadas.length){ notify('Aún no empieza la liga.'); return; }
+  const jor = cur(), W = 1000, PAD = 30, CH = 104, GAPC = 12;
+  const hz = L => (jor.horarios||{})[L] || {};
+  const gl = groupsOf().slice().sort((a,b) => {
+    const ka = (hz(a).fecha || '9999-99-99') + ' ' + (hz(a).hora || '99:99');
+    const kb = (hz(b).fecha || '9999-99-99') + ' ' + (hz(b).hora || '99:99');
+    return ka === kb ? a.localeCompare(b) : ka.localeCompare(kb);
+  });
+  // 4 grupos por hoja
+  const sheets = chunk(gl, 4);
+  const out = sheets.map((grp, si) => {
+    const H = 165 + grp.length*(CH+GAPC) + 30;
+    const {c,ctx} = newCanvas(W,H);
+    const sub = sheets.length > 1 ? ` · HOJA ${si+1}` : '';
+    drawPosterHeader(ctx, W, 'ROL DE JUEGOS', `JORNADA ${jor.num}${sub}`, 'LIGA DE PÁDEL');
+    let y = 165;
+    for(const L of grp){
+      const h = hz(L);
+      ctx.fillStyle = '#12160f'; ctx.fillRect(PAD, y, W-PAD*2, CH);
+      ctx.strokeStyle = '#c6f432'; ctx.lineWidth = 2; ctx.strokeRect(PAD+1, y+1, W-PAD*2-2, CH-2);
+      // bloque de fecha, hora y cancha
+      ctx.fillStyle = '#c6f432'; ctx.fillRect(PAD+14, y+14, 250, CH-28);
+      ctx.fillStyle = '#0b0d0a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = 'bold 15px system-ui, sans-serif';
+      ctx.fillText(fmtFecha(h.fecha) || 'SIN FECHA', PAD+139, y+30);
+      ctx.font = 'bold 30px Anton, Impact, sans-serif';
+      ctx.fillText(fmtHora(h.hora) || 'SIN HORA', PAD+139, y+58);
+      ctx.font = 'bold 13px system-ui, sans-serif';
+      ctx.fillText(h.cancha ? 'CANCHA ' + String(h.cancha).toUpperCase() : 'SIN CANCHA', PAD+139, y+84);
+      // grupo y partidos
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 26px Anton, Impact, sans-serif';
+      ctx.fillText('GRUPO ' + L, PAD+290, y+22);
+      groupMatches(jor,L).forEach((m,i) => {
+        const t1 = m.t1.map(id => pshow(jor,id)).join(' + '), t2 = m.t2.map(id => pshow(jor,id)).join(' + ');
+        ctx.font = '16px system-ui, sans-serif';
+        ctx.fillStyle = '#f1f3ee';
+        ctx.fillText(fitText(ctx, `${t1}   vs   ${t2}`, W - PAD*2 - 320), PAD+290, y+48 + i*22);
+      });
+      y += CH + GAPC;
+    }
+    return {c, name: `liga-rol-jornada-${jor.num}` + (sheets.length > 1 ? `-hoja-${si+1}` : '')};
+  });
+  downloadSheets(out);
+}
+
+// Tabla general: 28 jugadores por hoja, el orden (POS) sigue siendo el de toda la liga
+function exportGeneralPNG(){
+  if(!S.jornadas.length){ notify('Aún no empieza la liga.'); return; }
+  const rows = general().sort(defCmp);
+  rows.forEach((r,i) => r.pos = i+1);
+  const pages = chunk(rows, 28);
+  const W = 1000, RH = 36, top = 165;
+  const out = pages.map((pg, pi) => {
+    const H = top + 40 + pg.length*RH + 40;
+    const {c,ctx} = newCanvas(W,H);
+    const sub = pages.length > 1 ? ` · HOJA ${pi+1}` : '';
+    drawPosterHeader(ctx, W, 'TABLA GENERAL', `JORNADA ${maxNum()}${sub}`, 'LIGA DE PÁDEL');
+    const X = {pos:60, name:100, pts:610, pj:690, dif:770, jg:850, jp:930};
+    ctx.fillStyle = '#c6f432'; ctx.fillRect(30, top, W-60, 40);
+    ctx.fillStyle = '#0b0d0a'; ctx.font = 'bold 16px system-ui, sans-serif';
+    ctx.textBaseline = 'middle';
+    const label = (t,xx,al) => { ctx.textAlign = al; ctx.fillText(t, xx, top+20); };
+    label('POS', X.pos, 'center'); label('JUGADOR', X.name, 'left');
+    label('PTS', X.pts, 'center'); label('PJ', X.pj, 'center');
+    label('DIF', X.dif, 'center'); label('JG', X.jg, 'center'); label('JP', X.jp, 'center');
+    let y = top+40;
+    pg.forEach((r,i) => {
+      const mid = y + RH/2;
+      ctx.fillStyle = i%2 ? '#1c2118' : '#161a14';
+      ctx.fillRect(30, y, W-60, RH);
+      const top3 = r.pos <= 3;
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = top3 ? '#c6f432' : '#f1f3ee';
+      ctx.font = (top3 ? 'bold ' : '') + '16px system-ui, sans-serif';
+      ctx.textAlign = 'center'; ctx.fillText(String(r.pos), X.pos, mid);
+      ctx.fillStyle = '#f1f3ee'; ctx.font = '16px system-ui, sans-serif';
+      ctx.textAlign = 'left'; ctx.fillText(fitText(ctx, r.name, 470), X.name, mid);
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 16px system-ui, sans-serif'; ctx.fillText(String(r.pts), X.pts, mid);
+      ctx.font = '16px system-ui, sans-serif';
+      ctx.fillText(String(r.pj), X.pj, mid);
+      ctx.fillText((r.dif>0?'+':'')+r.dif, X.dif, mid);
+      ctx.fillText(String(r.jg), X.jg, mid);
+      ctx.fillText(String(r.jp), X.jp, mid);
+      y += RH;
+    });
+    return {c, name: 'liga-tabla-general' + (pages.length > 1 ? `-hoja-${pi+1}` : '')};
+  });
+  downloadSheets(out);
+}
+
+document.addEventListener('click', e => {
+  if(e.target.closest('#btnBanner')) document.getElementById('backup').style.display = 'none';
+  if(e.target.closest('#btnImgJor')) exportJornadaPNG();
+  if(e.target.closest('#btnImgGen')) exportGeneralPNG();
+  if(e.target.closest('#btnImgRol')) exportRolPNG();
+});
+
+// Paleta de colores: se guarda en este dispositivo
+const TEMA_KEY = 'liga-tema';
+const TEMAS = ['central','azul','naranja','grafito','verde','morado','rojo','turquesa'];
+function aplicarTema(t){ document.body.dataset.theme = TEMAS.includes(t) && t !== 'central' ? t : 'central'; }
+let temaGuardado = 'central';
+try{ temaGuardado = localStorage.getItem(TEMA_KEY) || 'central'; }catch(e){}
+aplicarTema(temaGuardado);
+const themeSel = document.getElementById('themeSel');
+themeSel.value = temaGuardado;
+themeSel.onchange = e => {
+  aplicarTema(e.target.value);
+  try{ localStorage.setItem(TEMA_KEY, e.target.value); }catch(err){}
+};
+
+// Tipo de letra: también se guarda en este dispositivo
+const LETRA_KEY = 'liga-letra';
+const LETRAS = ['sistema','oswald','bebas','montserrat'];
+function aplicarLetra(l){
+  if(LETRAS.includes(l) && l !== 'sistema') document.body.dataset.font = l;
+  else delete document.body.dataset.font;
+}
+let letraGuardada = 'sistema';
+try{ letraGuardada = localStorage.getItem(LETRA_KEY) || 'sistema'; }catch(e){}
+aplicarLetra(letraGuardada);
+const fontSel = document.getElementById('fontSel');
+fontSel.value = letraGuardada;
+fontSel.onchange = e => {
+  aplicarLetra(e.target.value);
+  try{ localStorage.setItem(LETRA_KEY, e.target.value); }catch(err){}
+};
+
+render();
+</script>
+<div class="firma">AAD<b>23</b></div>
+</body>
+</html>
